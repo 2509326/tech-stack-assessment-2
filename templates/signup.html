@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Skill Swap Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+</head>
+
+<body>
+
+    {% include 'components/navbar.html' %}
+
+    <div class="signup-container">
+
+        <div class="signup-info">
+            <h1>Join the Community</h1>
+            <p>Share your skills, learn new hobbies, and connect with people.</p>
+
+            <img src="{{ url_for('static', filename='images/hero.webp') }}" alt="Signup Illustration">
+        </div>
+
+        <div class="signup-form">
+            <h2>Create Your Account</h2>
+
+            <form id="signupForm">
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>First Name</label>
+                        <input type="text" id="first_name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Last Name</label>
+                        <input type="text" id="last_name" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Age</label>
+                        <input type="number" id="age" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Pronouns</label>
+                    <select id="pronouns">
+                        <option value="">Select</option>
+                        <option>He/Him</option>
+                        <option>She/Her</option>
+                        <option>They/Them</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirm_password" required>
+                    </div>
+                </div>
+
+                <div class="guidelines">
+                    <label class="checkbox-container">
+                        <input type="checkbox" required>
+                        <span>
+                            I agree to the
+                            <a href="/guidelines" target="_blank"><u>Community Guidelines</u></a>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary">Create Account</button>
+
+                <p class="login-text">
+                    Already have an account? <a href="/login">Log in</a>
+                </p>
+
+            </form>
+
+
+            <p id="error-msg" style="color:red;"></p>
+
+        </div>
+    </div>
+
+    {% include 'components/footer.html' %}
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const data = {
+                first_name: document.getElementById("first_name").value,
+                last_name: document.getElementById("last_name").value,
+                email: document.getElementById("email").value,
+                age: document.getElementById("age").value,
+                gender: document.getElementById("gender").value,
+                pronouns: document.getElementById("pronouns").value,
+                password: document.getElementById("password").value,
+                confirm_password: document.getElementById("confirm_password").value
+            };
+
+            fetch("/auth/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.message) {
+                        window.location.href = "/login";
+                    } else {
+                        document.getElementById("error-msg").innerText = data.error;
+                    }
+                })
+                .catch(() => {
+                    document.getElementById("error-msg").innerText = "Something went wrong";
+                });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,185 @@
+<nav class="navbar">
+    <div class="logo">
+        <a href="/">SkillSwapHub</a>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/resources-page">Resources</a></li>
+        <li><a href="/ai-tools-page">AI Tools</a></li>
+        <li><a href="/about">About Us</a></li>
+        <li><a href="/contact-page">Contact</a></li>
+
+        <li id="profileNav" style="display:none;">
+            <a href="/profile" class="avatar-link">
+                <img id="navAvatar" src="/static/images/profile.png" alt="User" class="nav-avatar">
+            </a>
+        </li>
+
+        <li id="loginNav">
+            <a href="/login" class="btn-login">Login</a>
+        </li>
+
+        <li id="logoutNav" style="display:none;">
+            <a href="#" onclick="confirmLogout(event)" class="logout-btn">
+                ⏻ Logout
+            </a>
+        </li>
+    </ul>
+
+    <div class="hamburger">&#9776;</div>
+</nav>
+
+<style>
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: #4acb23;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-wrap: wrap;
+    }
+
+    .logo a {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .nav-links li a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .btn-login {
+        padding: 6px 12px;
+        border-radius: 4px;
+        border: 2px solid white;
+    }
+
+    .nav-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .nav-avatar:hover {
+        transform: scale(1.1);
+    }
+
+    .avatar-link {
+        display: flex;
+        align-items: center;
+    }
+
+    .logout-btn {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .logout-btn:hover {
+        text-decoration: underline;
+    }
+
+    .hamburger {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            margin-top: 10px;
+            background-color: #4acb23;
+        }
+
+        .nav-links.nav-active {
+            display: flex;
+        }
+
+        .hamburger {
+            display: block;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('nav-active');
+            });
+        }
+
+        fetch("/user/profile", {
+            credentials: "include"
+        })
+            .then(res => res.json())
+            .then(user => {
+
+                const profileNav = document.getElementById("profileNav");
+                const loginNav = document.getElementById("loginNav");
+                const logoutNav = document.getElementById("logoutNav");
+                const navAvatar = document.getElementById("navAvatar");
+
+                if (!user.error) {
+                    profileNav.style.display = "inline";
+                    logoutNav.style.display = "inline";
+                    loginNav.style.display = "none";
+
+                    if (user.profile_image && user.profile_image.startsWith("data:image")) {
+                        navAvatar.src = user.profile_image;
+                    }
+
+                } else {
+                    profileNav.style.display = "none";
+                    logoutNav.style.display = "none";
+                    loginNav.style.display = "inline";
+                }
+            });
+    });
+
+    function confirmLogout(event) {
+        event.preventDefault();
+
+        const confirmAction = confirm("Are you sure you want to logout?");
+
+        if (confirmAction) {
+            fetch("/auth/logout", {
+                method: "POST",
+                credentials: "include"
+            })
+                .then(res => res.json())
+                .then(() => {
+                    window.location.href = "/";
+                })
+                .catch(err => console.error("Logout error:", err));
+        }
+    }
+</script>

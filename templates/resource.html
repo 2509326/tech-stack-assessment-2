@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | Skill Swap Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/resource.css') }}">
+
+    <style>
+        .btn-primary {
+            background: linear-gradient(135deg, #4acb23, #38a91b);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .search-bar button {
+            background: #4acb23;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+        }
+
+        .loading {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background: #fff;
+            width: 340px;
+            margin: 8% auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    {% include 'components/navbar.html' %}
+
+    <div class="container">
+
+        <h1>Share & Explore Resources</h1>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search resources...">
+            <button onclick="searchResources()">Search</button>
+        </div>
+
+        <button onclick="openModal()" class="btn-primary">+ Post Resource</button>
+
+        <div class="filter-bar">
+            <strong>Filter:</strong>
+            <select onchange="filterCategory(this.value)">
+                <option value="all">All</option>
+                <option>Coding</option>
+                <option>Baking</option>
+                <option>Art</option>
+                <option>AI Tools</option>
+            </select>
+        </div>
+
+        <div id="loading" class="loading">Loading...</div>
+
+        <div class="resource-grid" id="resourceGrid"></div>
+
+        <div id="emptyState" class="empty-state" style="display:none;">
+            No resources found 😕
+        </div>
+
+    </div>
+
+    <div id="resourceModal" class="modal">
+        <div class="modal-content">
+            <span onclick="closeModal()" style="cursor:pointer;">&times;</span>
+            <h2>Post Resource</h2>
+
+            <input id="title" placeholder="Title"><br><br>
+            <textarea id="description" placeholder="Description"></textarea><br><br>
+            <select id="category">
+                <option value="">Select Category</option>
+                <option>Coding</option>
+                <option>Baking</option>
+                <option>Art</option>
+                <option>AI Tools</option>
+            </select><br><br>
+            <input id="link" placeholder="Link"><br><br>
+
+            <button onclick="addResource()" class="btn-primary">Submit</button>
+            <p id="modal-error" style="color:red;"></p>
+        </div>
+    </div>
+
+    {% include 'components/footer.html' %}
+
+    <script>
+
+        const grid = document.getElementById("resourceGrid");
+        const loading = document.getElementById("loading");
+        const emptyState = document.getElementById("emptyState");
+
+        function displayResources(resources) {
+            grid.innerHTML = "";
+
+            if (resources.length === 0) {
+                emptyState.style.display = "block";
+                return;
+            }
+
+            emptyState.style.display = "none";
+
+            resources.forEach(r => {
+                grid.innerHTML += `
+                    <div class="resource-card">
+                        <h3>${r.title}</h3>
+                        <p>${r.description}</p>
+                        <a href="${r.link}" target="_blank">Visit</a>
+
+                        <div class="actions">
+                            <span onclick="upvote('${r._id}', this)">
+                                👍 ${r.upvotes || 0}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function loadResources(url = "/resources/") {
+            loading.style.display = "block";
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    loading.style.display = "none";
+                    displayResources(data);
+                });
+        }
+
+        function searchResources() {
+            const query = document.getElementById("searchInput").value.trim();
+
+            if (!query) {
+                loadResources();
+                return;
+            }
+
+            loading.style.display = "block";
+
+            fetch(`/resources/search?q=${query}`)
+                .then(res => res.json())
+                .then(data => {
+                    loading.style.display = "none";
+                    displayResources(data);
+                });
+        }
+
+        document.getElementById("searchInput")
+            .addEventListener("keyup", function (e) {
+                if (e.key === "Enter") searchResources();
+            });
+
+        function filterCategory(cat) {
+            if (cat === "all") loadResources();
+            else loadResources(`/resources/category/${cat}`);
+        }
+
+        function upvote(id, el) {
+            fetch(`/resources/upvote/${id}`, {
+                method: "POST",
+                credentials: "include"
+            })
+                .then(() => {
+                    let count = parseInt(el.innerText.replace("👍", ""));
+                    el.innerText = `👍 ${count + 1}`;
+                });
+        }
+
+        function openModal() {
+            document.getElementById("resourceModal").style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("resourceModal").style.display = "none";
+        }
+
+        function addResource() {
+            const title = document.getElementById("title").value;
+            const description = document.getElementById("description").value;
+            const category = document.getElementById("category").value;
+            const link = document.getElementById("link").value;
+
+            if (!title || !description || !category || !link) {
+                document.getElementById("modal-error").innerText = "All fields required";
+                return;
+            }
+
+            fetch("/resources/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ title, description, category, link })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.message) {
+                        closeModal();
+                        loadResources();
+                    } else {
+                        document.getElementById("modal-error").innerText = "Login required";
+                    }
+                });
+        }
+
+        loadResources();
+
+    </script>
+
+</body>
+
+</html>

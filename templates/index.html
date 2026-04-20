@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Swap Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+
+<body>
+
+    {% include 'components/navbar.html' %}
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 id="heroTitle">Share Your Skills, Explore New Hobbies</h1>
+            <p id="heroSub">Connect with a community of learners and share your passions.</p>
+
+            <div class="hero-buttons">
+                <a href="/register" id="registerBtn" class="btn-primary">Create Profile</a>
+                <a href="/resources-page" class="btn-secondary">Browse Resources</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/hero.webp') }}">
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Why Join Skill Swap Hub?</h2>
+
+        <div class="feature-cards">
+            <div class="feature-card">
+                <img src="{{ url_for('static', filename='images/codingicon.png') }}">
+                <h3>Share Coding Skills</h3>
+                <p>Post tutorials and resources for development.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="{{ url_for('static', filename='images/hobbiesicon.png') }}">
+                <h3>Learn Hobbies</h3>
+                <p>Discover new hobbies and creative skills.</p>
+            </div>
+
+            <div class="feature-card">
+                <img src="{{ url_for('static', filename='images/aiicon.png') }}">
+                <h3>AI Tools</h3>
+                <p>Explore AI tools for productivity and creativity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-box">
+                <h2 id="userCount">0</h2>
+                <p>Users</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="resourceCount">0</h2>
+                <p>Resources Shared</p>
+            </div>
+
+            <div class="stat-box">
+                <h2>100+</h2>
+                <p>AI Tools</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to start sharing your skills?</h2>
+        <a href="/register" id="ctaRegisterBtn" class="btn-primary">Join Now</a>
+    </section>
+
+    <section class="community">
+        <div class="community-box">
+            <h2>Join a Growing Learning Community 🌱</h2>
+            <p>
+                Skill Swap Hub is a collaborative space where learners grow together.
+                Share knowledge, explore new ideas, and build real-world skills.
+            </p>
+        </div>
+    </section>
+
+    {% include 'components/footer.html' %}
+
+    <script>
+        fetch("/user/profile", {
+            credentials: "include"
+        })
+            .then(res => res.json())
+            .then(user => {
+                if (!user.error) {
+                    document.getElementById("heroTitle").innerText =
+                        `Welcome, ${user.first_name} 👋`;
+
+                    document.getElementById("heroSub").innerText =
+                        "Ready to explore new skills today?";
+
+                    document.getElementById("registerBtn").style.display = "none";
+                    document.getElementById("ctaRegisterBtn").style.display = "none";
+                }
+            });
+
+        function animateCount(id, end) {
+            let start = 0;
+            let step = Math.ceil(end / 50);
+
+            let counter = setInterval(() => {
+                start += step;
+                if (start >= end) {
+                    start = end;
+                    clearInterval(counter);
+                }
+                document.getElementById(id).innerText = start;
+            }, 20);
+        }
+
+        fetch("/resources/")
+            .then(res => res.json())
+            .then(data => {
+                animateCount("resourceCount", data.length);
+            });
+
+        animateCount("userCount", 50);
+    </script>
+
+</body>
+
+</html>

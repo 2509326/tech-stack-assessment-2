@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools - Skill Swap Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aitool.css') }}">
+
+
+</head>
+
+<body>
+
+    {% include 'components/navbar.html' %}
+
+    <div class="main-content">
+        <div class="ai-container">
+
+            <div class="ai-header">
+                <h1>AI Tools for Hobbies</h1>
+                <p>Explore AI-powered tools for art, coding, music, and more.</p>
+
+                <button onclick="openModal()" class="btn-primary">
+                    + Add AI Tool
+                </button>
+
+                <p id="error-msg" style="color:red;"></p>
+            </div>
+
+            <div class="ai-list" id="ai-list"></div>
+
+        </div>
+    </div>
+
+    <div id="toolModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <h2>Add AI Tool</h2>
+
+            <div class="input-group">
+                <input type="text" id="tool_title" required>
+                <label>Tool Title</label>
+            </div>
+
+            <div class="input-group">
+                <textarea id="tool_description" required></textarea>
+                <label>Description</label>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="tool_link" required>
+                <label>Tool Link</label>
+            </div>
+
+            <button onclick="submitTool()" class="btn-primary">Submit</button>
+
+            <p id="modal-error" style="color:red;"></p>
+        </div>
+    </div>
+
+    {% include 'components/footer.html' %}
+
+    <script>
+        function loadTools() {
+            fetch("/ai-tools/")
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById("ai-list");
+                    container.innerHTML = "";
+
+                    data.forEach(tool => {
+                        const card = `
+                            <div class="ai-card">
+                                <h3>${tool.title}</h3>
+                                <p>${tool.description}</p>
+
+                                <a href="${tool.link}" target="_blank">Explore Tool</a>
+
+                                <div class="ai-actions">
+                                    <span onclick="upvote('${tool._id}', this)">
+                                        👍 ${tool.upvotes}
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += card;
+                    });
+                });
+        }
+
+        function openModal() {
+            document.getElementById("toolModal").style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("toolModal").style.display = "none";
+        }
+
+        function submitTool() {
+            const title = document.getElementById("tool_title").value;
+            const description = document.getElementById("tool_description").value;
+            const link = document.getElementById("tool_link").value;
+
+            if (!title || !description || !link) {
+                document.getElementById("modal-error").innerText = "All fields required!";
+                return;
+            }
+
+            fetch("/ai-tools/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify({ title, description, link })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.message) {
+                        closeModal();
+                        loadTools();
+                    } else {
+                        document.getElementById("modal-error").innerText =
+                            "You must be logged in to add AI tools";
+                    }
+                });
+        }
+
+        function upvote(id, el) {
+            fetch(`/ai-tools/upvote/${id}`, {
+                method: "POST",
+                credentials: "include"
+            })
+                .then(res => res.json())
+                .then(() => {
+                    let count = parseInt(el.innerText.replace("👍", ""));
+                    el.innerText = `👍 ${count + 1}`;
+                });
+        }
+
+        loadTools();
+    </script>
+
+</body>
+
+</html>

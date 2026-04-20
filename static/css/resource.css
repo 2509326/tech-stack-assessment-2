@@ -1,0 +1,230 @@
+
+body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+h1,
+h2 {
+    color: #4acb23;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4acb23, #38a91b);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+.filter-bar {
+    margin-bottom: 25px;
+}
+
+.filter-bar select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.resource-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+}
+
+.resource-card h3 {
+    margin: 0 0 10px;
+    color: #333;
+}
+
+.resource-card p {
+    font-size: 14px;
+    color: #555;
+}
+
+.resource-card a {
+    color: #4acb23;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.actions span {
+    cursor: pointer;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+}
+
+.modal-content {
+    background: #fff;
+    width: 350px;
+    margin: 8% auto;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.close {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+    color: #888;
+}
+
+.close:hover {
+    color: red;
+}
+
+
+.input-group {
+    position: relative;
+    margin: 15px 0;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 12px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.input-group label {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    font-size: 14px;
+    color: #777;
+    background: #fff;
+    padding: 0 5px;
+    transition: 0.3s;
+}
+
+
+.input-group input:focus+label,
+.input-group input:valid+label,
+.input-group textarea:focus+label,
+.input-group textarea:valid+label,
+.input-group select:focus+label,
+.input-group select:valid+label {
+    top: -8px;
+    font-size: 12px;
+    color: #4acb23;
+}
+
+#modal-error {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin: 20px;
+    }
+
+    .modal-content {
+        width: 90%;
+    }
+}
+
+.search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.search-bar button {
+    background: #4acb23;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.bookmark {
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.bookmark.active {
+    color: #4acb23;
+    font-weight: bold;
+}

@@ -1,0 +1,188 @@
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f4f6f9;
+}
+
+/* Main container */
+.login-container {
+    width: 60%;
+    margin: 60px auto;
+    background: white;
+    border-radius: 20px;
+    border: 2px solid #e0e0e0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    overflow: hidden;
+    min-height: 420px;
+}
+
+.login-info {
+    flex: 1;
+    background: #f7fbff;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #e5e5e5;
+}
+
+.login-info h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.login-info p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.login-info img {
+    width: 75%;
+    max-width: 250px;
+    margin: 0 auto;
+}
+
+
+/* login form*/
+.login-form {
+    flex: 1.2;
+    padding: 40px 50px;
+}
+
+.login-form h2 {
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #333;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+/* Community Guidelines Checkbox */
+.guidelines {
+    margin: 15px 0 20px;
+    font-size: 14px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-container input {
+    margin-top: 3px;
+}
+
+.checkbox-container a {
+    color: #4acb23;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.checkbox-container a:hover {
+    text-decoration: underline;
+}
+
+
+/* Forgot password link */
+.forgot-password {
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+.forgot-password a {
+    font-size: 14px;
+    color: #4acb23;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+
+.input-group label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.input-group input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #4acb23;
+}
+
+/* Button */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: #4acb23;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.25s ease-in-out;
+}
+
+.btn-primary:hover {
+    background: #4acb23;
+}
+
+/* Signup text */
+.signup-text {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+.signup-text a {
+    color: #4acb23;
+    text-decoration: none;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+    .login-container {
+        width: 90%;
+        flex-direction: column;
+    }
+
+    .login-info {
+        border-right: none;
+    }
+
+    .login-form {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-info img {
+        width: 60%;
+    }
+}

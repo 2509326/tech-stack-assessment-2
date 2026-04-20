@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Skill Swap Hub</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aboutus.css') }}">
+</head>
+
+<body>
+
+    {% include 'components/navbar.html' %}
+
+    <div class="about-container">
+        <h1>About Skill Swap Hub</h1>
+
+        <p>
+            Skill Swap Hub is a platform where users can share their passions, hobbies, and skills with like-minded
+            learners.
+            Whether you love coding, baking, music, or AI, this hub helps you find and share resources, tools, and
+            tutorials
+            to grow your skills while connecting with a vibrant community.
+        </p>
+
+        <p>
+            Our mission is to foster a collaborative environment where everyone can learn, share, and thrive.
+            All resources are categorized to make exploration easy, and the platform supports user interaction
+            through comments and upvotes to highlight valuable content.
+        </p>
+
+        <p>
+            The platform also features a dedicated AI Tools section, enabling users to discover modern tools
+            that enhance creativity, productivity, and learning experiences.
+        </p>
+    </div>
+
+    {% include 'components/footer.html' %}
+
+</body>
+
+</html>
