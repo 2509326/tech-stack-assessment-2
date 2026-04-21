@@ -29,7 +29,7 @@ Version Control-  Git & GitHub
 
 # Installation & Setup
 Clone the repository:
-git clone <your-repo-link>
+git clone https://github.com/2509326/tech-stack-assessment-2.git
 cd skill-swap-hub
 Install dependencies:
 pip install -r requirements.txt
@@ -42,7 +42,7 @@ http://127.0.0.1:5000
 The project uses Git and GitHub for version control.
 - Frequent commits were made to track progress 
 - Features were developed incrementally 
-- Repository link: <your-repo-link>
+- Repository link: https://github.com/2509326/tech-stack-assessment-2.git
 
 # System Architecture
 The application follows a three-tier architecture:
@@ -141,10 +141,10 @@ MongoDB stores data in flexible JSON-like documents, making it suitable for dyna
 -	Secure handling of user data 
 
 # Risk Assessment
-- Risk	              Impact	                Mitigation
-Invalid user input	  Data corruption	        Validation checks
-Database failure	  App crash	                Error handling
-Data leakage	      Security issue	        Password hashing
+- Risk	              Impact	         Mitigation
+Invalid user input	  Data corruption	Validation checks
+Database failure	  App crash	       Error handling
+Data leakage	      Security issue   Password hashing
 Unauthorized access	  Account compromise	    Session control
 
 # Framework Comparison
